@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LifeLens – AI-Powered Decision Simulator. Visualize your life choices with interactive decision trees, outcome comparisons, and predictive charts." />
+  <title>LifeLens – AI-Powered Decision Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ==================== BACKGROUND ==================== -->
+<div class="bg-mesh"></div>
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ==================== HEADER ==================== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="17" stroke="url(#lg1)" stroke-width="2"/>
+          <path d="M10 22 L14 16 L18 20 L22 12 L26 18" stroke="url(#lg2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="20" r="2.5" fill="url(#lg2)"/>
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7C3AED"/>
+              <stop offset="1" stop-color="#06B6D4"/>
+            </linearGradient>
+            <linearGradient id="lg2" x1="10" y1="12" x2="26" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#A78BFA"/>
+              <stop offset="1" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">LifeLens</span>
+        <span class="logo-tagline">Decision Simulator</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" data-view="simulator" id="nav-simulator">Simulator</button>
+      <button class="nav-btn" data-view="compare" id="nav-compare">Compare</button>
+      <button class="nav-btn" data-view="timeline" id="nav-timeline">Timeline</button>
+    </nav>
+    <div class="header-actions">
+      <div class="ai-badge">
+        <span class="ai-dot"></span>
+        AI Active
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== MAIN ==================== -->
+<main class="main">
+
+  <!-- ===== VIEW: SIMULATOR ===== -->
+  <section class="view active" id="view-simulator">
+
+    <!-- Scenario Selector -->
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">Life Decision Simulator</h1>
+        <p class="section-sub">Choose a scenario and explore how your decisions shape your future</p>
+      </div>
+      <div class="scenario-tags">
+        <button class="tag active" data-scenario="career" id="tag-career">🚀 Career</button>
+        <button class="tag" data-scenario="finance" id="tag-finance">💰 Finance</button>
+        <button class="tag" data-scenario="health" id="tag-health">❤️ Health</button>
+        <button class="tag" data-scenario="education" id="tag-education">🎓 Education</button>
+        <button class="tag" data-scenario="relationship" id="tag-relationship">💑 Relationship</button>
+      </div>
+    </div>
+
+    <!-- Simulator Grid -->
+    <div class="sim-grid">
+
+      <!-- LEFT: Decision Tree -->
+      <div class="glass-card tree-panel">
+        <div class="card-header">
+          <span class="card-icon">🌳</span>
+          <span class="card-title">Decision Tree</span>
+          <span class="card-badge">Interactive</span>
+        </div>
+        <div class="tree-container" id="tree-container">
+          <canvas id="tree-canvas"></canvas>
+        </div>
+        <div class="tree-legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#7C3AED"></span>Current Path</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#06B6D4"></span>Alternate Paths</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#10B981"></span>Optimal</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#F59E0B"></span>Risky</div>
+        </div>
+      </div>
+
+      <!-- MIDDLE: Sliders & Controls -->
+      <div class="glass-card controls-panel">
+        <div class="card-header">
+          <span class="card-icon">🎛️</span>
+          <span class="card-title">Life Parameters</span>
+          <button class="reset-btn" id="reset-btn" title="Reset all sliders">↺ Reset</button>
+        </div>
+        <div class="sliders-container" id="sliders-container"></div>
+        <div class="ai-insight-box" id="ai-insight">
+          <div class="insight-icon">🤖</div>
+          <div class="insight-text" id="insight-text">Adjust the sliders above to see AI-powered insights about your decision path.</div>
+        </div>
+        <div class="sim-actions">
+          <button class="btn-primary" id="simulate-btn">
+            <span>Simulate Future</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn-secondary" id="save-scenario-btn">Save Scenario</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Outcome & Radar Chart -->
+      <div class="glass-card outcome-panel">
+        <div class="card-header">
+          <span class="card-icon">📊</span>
+          <span class="card-title">Outcome Forecast</span>
+          <div class="chart-tabs">
+            <button class="chart-tab active" data-chart="radar" id="tab-radar">Radar</button>
+            <button class="chart-tab" data-chart="bar" id="tab-bar">Bar</button>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="outcome-chart"></canvas>
+        </div>
+        <div class="outcome-scores" id="outcome-scores"></div>
+        <div class="outcome-verdict" id="outcome-verdict"></div>
+      </div>
+
+    </div>
+
+    <!-- Bottom: Projection Line Chart -->
+    <div class="glass-card projection-panel">
+      <div class="card-header">
+        <span class="card-icon">📈</span>
+        <span class="card-title">10-Year Life Trajectory</span>
+        <div class="projection-controls">
+          <button class="proj-btn active" data-years="5" id="proj-5">5 Yrs</button>
+          <button class="proj-btn" data-years="10" id="proj-10">10 Yrs</button>
+          <button class="proj-btn" data-years="20" id="proj-20">20 Yrs</button>
+        </div>
+      </div>
+      <div class="projection-wrapper">
+        <canvas id="projection-chart"></canvas>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== VIEW: COMPARE ===== -->
+  <section class="view" id="view-compare">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Scenario Comparison</h2>
+        <p class="section-sub">Side-by-side comparison of different life paths</p>
+      </div>
+      <button class="btn-primary" id="add-compare-btn">+ Add Scenario</button>
+    </div>
+    <div class="compare-grid" id="compare-grid"></div>
+    <div class="compare-chart-wrap glass-card">
+      <div class="card-header">
+        <span class="card-icon">📊</span>
+        <span class="card-title">Head-to-Head Comparison</span>
+      </div>
+      <canvas id="compare-chart" height="300"></canvas>
+    </div>
+  </section>
+
+  <!-- ===== VIEW: TIMELINE ===== -->
+  <section class="view" id="view-timeline">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Life Timeline</h2>
+        <p class="section-sub">Your decision journey mapped across time</p>
+      </div>
+    </div>
+    <div class="timeline-container" id="timeline-container"></div>
+  </section>
+
+</main>
+
+<!-- ==================== MODALS ==================== -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal glass-card" id="modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- Tooltip -->
+<div class="tooltip" id="tooltip"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
