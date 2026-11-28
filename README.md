@@ -38,7 +38,7 @@ LifeLens/
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/LifeLens.git
+   git clone (https://sans0702.github.io/Lifelens/)
    ```
 
 2. Open the project folder.
@@ -47,7 +47,7 @@ LifeLens/
 
 ## 🌐 Live Demo
 
-[Visit LifeLens](https://YOUR-USERNAME.github.io/LifeLens/)
+[Visit LifeLens](https://sans0702.github.io/Lifelens/)
 
 ## 🎯 Project Objective
 
@@ -55,7 +55,7 @@ The main objective of LifeLens is to make decision-making more interactive and e
 
 ## 👨‍💻 Author
 
-Created with ❤️ as a personal interactive web development project.
+Created with ❤️ by Sanskkar Borawake
 
 ---
 
